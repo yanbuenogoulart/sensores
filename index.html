@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensores de Imagem e Visão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .hero-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #10b981 100%);
+        }
+        .sensor-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .tech-icon {
+            transition: all 0.3s ease;
+        }
+        .tech-icon:hover {
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header/Navigation -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <i class="fas fa-camera text-indigo-600 text-2xl mr-2"></i>
+                        <span class="text-xl font-bold text-gray-900">JBLJANY</span>
+                    </div>
+                </div>
+                <div class="hidden md:ml-6 md:flex md:items-center md:space-x-8">
+                    <a href="#introducao" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Introdução</a>
+                    <a href="#sensores" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Sensores</a>
+                    <a href="#aplicacoes" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Aplicações</a>
+                    <a href="#arduino" class="text-gray-900 hover:text-indigo-600 px-3 py-2 text-sm font-medium">Arduino/RPi</a>
+                </div>
+                <div class="-mr-2 flex items-center md:hidden">
+                    <button type="button" id="mobile-menu-button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#introducao" class="text-gray-900 hover:text-indigo-600 block px-3 py-2 text-base font-medium">Introdução</a>
+                <a href="#sensores" class="text-gray-900 hover:text-indigo-600 block px-3 py-2 text-base font-medium">Sensores</a>
+                <a href="#aplicacoes" class="text-gray-900 hover:text-indigo-600 block px-3 py-2 text-base font-medium">Aplicações</a>
+                <a href="#arduino" class="text-gray-900 hover:text-indigo-600 block px-3 py-2 text-base font-medium">Arduino/RPi</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="max-w-7xl mx-auto py-16 px-4 sm:py-24 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h1 class="text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
+                    Sensores de Imagem e Visão
+                </h1>
+                <p class="mt-6 max-w-lg mx-auto text-xl">
+                    Explorando a tecnologia por trás da captura e processamento de imagens digitais
+                </p>
+                <div class="mt-10 flex justify-center space-x-4">
+                    <a href="#sensores" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-indigo-700 bg-white hover:bg-gray-50">
+                        Ver Sensores
+                    </a>
+                    <a href="#aplicacoes" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md shadow-sm text-white bg-indigo-600 bg-opacity-60 hover:bg-opacity-70">
+                        Aplicações
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section id="introducao" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Introdução</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    O que são sensores de imagem?
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Sensores de imagem são dispositivos que convertem um padrão óptico em um conjunto de sinais elétricos. Eles são o coração de qualquer sistema de visão computacional.
+                </p>
+                <div class="mt-8 max-w-3xl mx-auto">
+                    <img src="./imgs/Figura-43-Diagrama-simplificado-de-uma-camera-digital.png" width="800px" height="650px" alt="Diagrama de sistema de processamento de imagem" class="rounded-lg shadow-md">
+                    <p class="mt-2 text-sm text-center text-gray-500">Diagrama simplificado de um sistema de processamento de imagem digital</p>
+                </div>
+            </div>
+
+            <div class="mt-10">
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-3">
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Captura de Luz</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Sensores de imagem detectam e capturam a luz que entra através da lente, convertendo-a em sinais elétricos.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i class="fas fa-microchip"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Processamento Digital</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Os sinais analógicos são convertidos em dados digitais que podem ser processados por computadores.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-50 p-6 rounded-lg">
+                        <div class="flex items-center justify-center h-12 w-12 rounded-md bg-indigo-500 text-white">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="mt-5">
+                            <h3 class="text-lg font-medium text-gray-900">Aplicações Inteligentes</h3>
+                            <p class="mt-2 text-base text-gray-500">
+                                Esses dados alimentam sistemas de visão computacional para reconhecimento de padrões, análise e tomada de decisões.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sensors Section -->
+    <section id="sensores" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Sensores</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Principais Sensores de Imagem
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Conheça os principais tipos de sensores de imagem e suas características.
+                </p>
+            </div>
+
+            <div class="mt-10">
+                <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Comparação entre Sensores de Imagem</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sensor</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tecnologia</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Consumo</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Resolução</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Custo</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">CMOS</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Digital</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Baixo</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Alta</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Baixo</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">CCD</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Analógico</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Alto</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Muito Alta</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Alto</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">LiDAR</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Laser</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Médio-Alto</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">3D Pontos</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Alto</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <!-- Sensor 1 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/cmos.webp" alt="Sensor CMOS" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-camera text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">CMOS (Complementary Metal-Oxide-Semiconductor)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de imagem digital</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Converter luz em sinais elétricos para criação de imagens digitais. Amplamente utilizado em câmeras digitais, smartphones e sistemas de visão computacional.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Baixo consumo de energia</li>
+                                <li>Alta velocidade de leitura</li>
+                                <li>Resolução variável (de VGA a 100+ MP)</li>
+                                <li>Tecnologia de fabricação em silício</li>
+                                <li>Cada pixel possui seu próprio amplificador</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Câmeras de smartphones</li>
+                                <li>Câmeras de vigilância</li>
+                                <li>Sistemas de visão industrial</li>
+                                <li>Carros autônomos (sistemas ADAS)</li>
+                                <li>Drones e robótica</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-green-600">Sim</span>, muitos módulos CMOS estão disponíveis para Arduino e Raspberry Pi, como o OV7670, OV2640 e módulos de câmera da Raspberry Pi Foundation.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 2 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/ccd.jpg" alt="Sensor CCD" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-microchip text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">CCD (Charge-Coupled Device)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de imagem analógico</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Capturar imagens com alta qualidade e baixo ruído, tradicionalmente usado em aplicações científicas e fotografia profissional.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Alta qualidade de imagem</li>
+                                <li>Baixo ruído em condições de pouca luz</li>
+                                <li>Maior consumo de energia que CMOS</li>
+                                <li>Velocidade de leitura mais lenta</li>
+                                <li>Processo de fabricação mais complexo</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Telescópios astronômicos</li>
+                                <li>Câmeras médicas e científicas</li>
+                                <li>Fotografia profissional</li>
+                                <li>Satélites de imageamento</li>
+                                <li>Sistemas de microscopia</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-yellow-600">Limitada</span>, sensores CCD geralmente requerem circuitos mais complexos. Alguns módulos CCD podem ser usados com Raspberry Pi, mas são menos comuns que CMOS em projetos com Arduino.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 3 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/lidar.jpg" alt="Sensor LiDAR" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-thermometer-half text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">LiDAR (Light Detection and Ranging)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de imagem 3D</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Medir distâncias e criar mapas 3D do ambiente usando pulsos de laser. Essencial para sistemas de navegação autônoma.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Alcance variável (de centímetros a quilômetros)</li>
+                                <li>Alta precisão (milímetros a centímetros)</li>
+                                <li>Varredura angular definida</li>
+                                <li>Pode usar lasers infravermelhos ou visíveis</li>
+                                <li>Taxa de atualização variável</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Carros autônomos</li>
+                                <li>Drones para mapeamento</li>
+                                <li>Arqueologia e topografia</li>
+                                <li>Robótica industrial</li>
+                                <li>Sistemas de segurança</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-green-600">Sim</span>, existem módulos LiDAR compactos como o TF-Luna ou RPLIDAR que podem ser usados com Arduino e Raspberry Pi, embora versões industriais sejam mais complexas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 4 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/tof.jpg" alt="Sensor ToF" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-infinity text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">ToF (Time-of-Flight)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de profundidade</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Medir distâncias calculando o tempo que a luz leva para refletir em objetos e retornar ao sensor.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Alcance típico de 0.1m a 5m</li>
+                                <li>Precisão de milímetros a centímetros</li>
+                                <li>Baixa dependência da reflectividade do objeto</li>
+                                <li>Funciona bem em diversas condições de iluminação</li>
+                                <li>Pode criar mapas de profundidade</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Realidade aumentada</li>
+                                <li>Reconhecimento de gestos</li>
+                                <li>Robótica</li>
+                                <li>Sistemas de segurança</li>
+                                <li>Medição de volume</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-green-600">Sim</span>, sensores ToF como o VL53L0X são populares em projetos com Arduino e Raspberry Pi, oferecendo medição de distância precisa em um pacote compacto.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 5 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/infravermelho.jpg" alt="Sensor Infravermelho" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-fire text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Infravermelho (IR)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de imagem térmica</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Detectar radiação infravermelha (calor) emitida por objetos, permitindo a visualização em completa escuridão ou através de obstáculos.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Faixa espectral de 0.7-14μm</li>
+                                <li>Resolução térmica de 0.01°C a 0.1°C</li>
+                                <li>Resolução espacial variável</li>
+                                <li>Pode ser passivo (só detecta) ou ativo (emite IR)</li>
+                                <li>Diferentes tecnologias (microbolômetro, fotodiodos)</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Vigilância noturna</li>
+                                <li>Diagnóstico médico</li>
+                                <li>Manutenção preditiva industrial</li>
+                                <li>Detecção de incêndios</li>
+                                <li>Sistemas automotivos (visão noturna)</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-green-600">Sim</span>, câmeras IR simples e sensores de temperatura IR como o MLX90614 podem ser usados com Arduino e Raspberry Pi. Câmeras térmicas completas geralmente requerem interfaces mais complexas.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor 6 -->
+                <div class="sensor-card bg-white rounded-lg shadow-md overflow-hidden transition-all duration-300 ease-in-out">
+                    <div class="h-48 bg-gray-100 flex items-center justify-center">
+                        <img src="./imgs/dvs.jpg" alt="Event Camera" class="h-full w-full object-contain">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                <i class="fas fa-robot text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Event Camera (DVS - Dynamic Vision Sensor)</h3>
+                                <p class="mt-1 text-sm text-gray-500">Sensor de eventos visuais</p>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="text-md font-medium text-gray-900">Função Principal:</h4>
+                            <p class="mt-2 text-gray-600">
+                                Capturar apenas mudanças na cena (eventos) em vez de quadros completos, oferecendo tempos de resposta extremamente rápidos.
+                            </p>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Características Técnicas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Taxa de atualização de microssegundos</li>
+                                <li>Baixo consumo de energia</li>
+                                <li>Alta faixa dinâmica (HDR)</li>
+                                <li>Saída assíncrona (apenas quando há mudanças)</li>
+                                <li>Resolução espacial moderada</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Aplicações Práticas:</h4>
+                            <ul class="mt-2 list-disc list-inside text-gray-600">
+                                <li>Robótica de alta velocidade</li>
+                                <li>Monitoramento industrial rápido</li>
+                                <li>Realidade aumentada/virtual</li>
+                                <li>Carros autônomos (detecção rápida)</li>
+                                <li>Pesquisa em neurociência</li>
+                            </ul>
+                            
+                            <h4 class="mt-4 text-md font-medium text-gray-900">Compatibilidade:</h4>
+                            <p class="mt-2 text-gray-600">
+                                <span class="font-semibold text-yellow-600">Limitada</span>, existem algumas Event Cameras como o iniVation Davis que podem ser integradas com Raspberry Pi, mas geralmente requerem hardware especializado e são menos acessíveis que sensores convencionais.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Applications Section -->
+    <section id="aplicacoes" class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Aplicações</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Aplicações Práticas dos Sensores de Imagem
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Como essas tecnologias estão transformando diversas indústrias.
+                </p>
+            </div>
+
+            <div class="mt-10">
+                <div class="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+                    <!-- Application 1 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-car text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Carros Autônomos</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="mt-2 h-32 bg-gray-100 rounded-md overflow-hidden">
+                                    <img src="./imgs/carroAutonomo.jpg" alt="Carro autônomo" class="h-full w-full object-cover">
+                                </div>
+                                <p class="mt-2 text-gray-600">
+                                    Combinação de câmeras CMOS, LiDAR, radar e sensores ultrassônicos para navegação autônoma, detecção de obstáculos e reconhecimento de sinais de trânsito.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CMOS</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">LiDAR</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">ToF</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application 2 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-industry text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Indústria 4.0 / IIoT</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="mt-2 h-32 bg-gray-100 rounded-md overflow-hidden">
+                                    <img src="./imgs/industria4.jpg" alt="Visão industrial" class="h-full w-full object-cover">
+                                </div>
+                                <p class="mt-2 text-gray-600">
+                                    Inspeção automática de qualidade, leitura de códigos, controle de robôs, monitoramento de processos e manutenção preditiva usando câmeras industriais e sensores térmicos.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CMOS</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CCD</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">IR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application 3 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-helicopter text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Drones e Aeronaves</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div class="mt-2 h-32 bg-gray-100 rounded-md overflow-hidden">
+                                    <img src="./imgs/drones.jpg" alt="Drone com sensores" class="h-full w-full object-cover">
+                                </div>
+                                <p class="mt-2 text-gray-600">
+                                    Mapeamento aéreo, vigilância, agricultura de precisão, inspeção de infraestrutura e navegação autônoma usando câmeras multiespectrais e sensores LiDAR.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CMOS</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">LiDAR</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">IR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application 4 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-user-md text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Medicina e Saúde</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-gray-600">
+                                    Diagnóstico por imagem, cirurgia robótica, endoscopia, termografia médica e monitoramento de pacientes usando sensores especializados de alta resolução.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CCD</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CMOS</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">IR</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application 5 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-satellite text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Espaço e Defesa</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-gray-600">
+                                    Satélites de observação terrestre, telescópios espaciais, sistemas de vigilância e mísseis guiados usando sensores de alta resistência e precisão.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CCD</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">IR</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">Event Cam</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Application 6 -->
+                    <div class="bg-gray-50 rounded-lg overflow-hidden shadow">
+                        <div class="p-6">
+                            <div class="flex items-center">
+                                <div class="flex-shrink-0 bg-indigo-500 rounded-md p-3">
+                                    <i class="fas fa-gamepad text-white"></i>
+                                </div>
+                                <div class="ml-4">
+                                    <h3 class="text-lg font-medium text-gray-900">Realidade Virtual/Aumentada</h3>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <p class="text-gray-600">
+                                    Rastreamento de movimento, mapeamento de ambiente, reconhecimento de gestos e interação natural usando sensores de profundidade e câmeras 3D.
+                                </p>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">ToF</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">CMOS</span>
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">Event Cam</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Arduino/RPi Section -->
+    <section id="arduino" class="py-12 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="lg:text-center">
+                <h2 class="text-base text-indigo-600 font-semibold tracking-wide uppercase">Prototipagem</h2>
+                <p class="mt-2 text-3xl leading-8 font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+                    Sensores com Arduino e Raspberry Pi
+                </p>
+                <p class="mt-4 max-w-2xl text-xl text-gray-500 lg:mx-auto">
+                    Como começar a experimentar com sensores de imagem usando plataformas acessíveis.
+                </p>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+                <!-- Arduino -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-blue-500 rounded-md p-3">
+                                <i class="fas fa-microchip text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Sensores com Arduino</h3>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-gray-600">
+                                Arduino é ideal para projetos mais simples com sensores de imagem básicos. Algumas opções populares:
+                            </p>
+                            <ul class="mt-4 space-y-4">
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">OV7670 - Câmera CMOS VGA</p>
+                                        <p class="text-sm text-gray-500">Resolução 640x480, interface SCCB, requer shield de memória</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">VL53L0X - Sensor ToF</p>
+                                        <p class="text-sm text-gray-500">Alcance de até 2m, precisão de mm, comunicação I2C</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">MLX90614 - Sensor IR</p>
+                                        <p class="text-sm text-gray-500">Termômetro infravermelho, -40°C a +125°C, I2C</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <h4 class="text-md font-medium text-gray-900">Vantagens:</h4>
+                                <ul class="mt-2 list-disc list-inside text-gray-600">
+                                    <li>Baixo custo de entrada</li>
+                                    <li>Grande comunidade e suporte</li>
+                                    <li>Ideal para projetos simples e educacionais</li>
+                                </ul>
+                                <h4 class="mt-4 text-md font-medium text-gray-900">Limitações:</h4>
+                                <ul class="mt-2 list-disc list-inside text-gray-600">
+                                    <li>Poder de processamento limitado</li>
+                                    <li>Dificuldade com sensores de alta resolução</li>
+                                    <li>Memória limitada para armazenamento de imagens</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Raspberry Pi -->
+                <div class="bg-white rounded-lg shadow-md overflow-hidden">
+                    <div class="p-6">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0 bg-red-500 rounded-md p-3">
+                                <i class="fab fa-raspberry-pi text-white text-xl"></i>
+                            </div>
+                            <div class="ml-4">
+                                <h3 class="text-lg font-medium text-gray-900">Sensores com Raspberry Pi</h3>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <p class="text-gray-600">
+                                Raspberry Pi oferece mais poder de processamento para projetos avançados com sensores de imagem:
+                            </p>
+                            <ul class="mt-4 space-y-4">
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">RPi Camera Module</p>
+                                        <p class="text-sm text-gray-500">CMOS 8MP ou 12MP, interface CSI, suporte nativo</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">Intel RealSense</p>
+                                        <p class="text-sm text-gray-500">Câmeras de profundidade, USB 3.0, SDK completo</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="flex-shrink-0">
+                                        <span class="flex items-center justify-center h-6 w-6 rounded-full bg-green-100 text-green-800">
+                                            <i class="fas fa-check text-xs"></i>
+                                        </span>
+                                    </div>
+                                    <div class="ml-3">
+                                        <p class="text-sm font-medium text-gray-700">FLIR Lepton</p>
+                                        <p class="text-sm text-gray-500">Câmera térmica, resolução 80x60 ou 160x120, SPI/I2C</p>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div class="mt-6">
+                                <h4 class="text-md font-medium text-gray-900">Vantagens:</h4>
+                                <ul class="mt-2 list-disc list-inside text-gray-600">
+                                    <li>Poder de processamento superior</li>
+                                    <li>Suporte a câmeras de maior resolução</li>
+                                    <li>Capacidade de rodar algoritmos complexos de visão computacional</li>
+                                </ul>
+                                <h4 class="mt-4 text-md font-medium text-gray-900">Limitações:</h4>
+                                <ul class="mt-2 list-disc list-inside text-gray-600">
+                                    <li>Custo mais elevado</li>
+                                    <li>Configuração mais complexa para alguns sensores</li>
+                                    <li>Consumo de energia maior que Arduino</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 bg-indigo-50 rounded-lg p-6">
+                <h3 class="text-lg font-medium text-indigo-800">Dicas para Começar</h3>
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <span class="flex items-center justify-center h-6 w-6 rounded-full bg-indigo-100 text-indigo-800">
+                                <i class="fas fa-lightbulb text-xs"></i>
+                            </span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-indigo-700">
+                                <span class="font-medium">Comece simples:</span> Experimente primeiro com sensores básicos como o OV7670 (Arduino) ou a câmera oficial da Raspberry Pi.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <span class="flex items-center justify-center h-6 w-6 rounded-full bg-indigo-100 text-indigo-800">
+                                <i class="fas fa-book text-xs"></i>
+                            </span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-indigo-700">
+                                <span class="font-medium">Bibliotecas:</span> Utilize bibliotecas prontas como OpenCV, SimpleCV ou bibliotecas específicas do fabricante do sensor.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <span class="flex items-center justify-center h-6 w-6 rounded-full bg-indigo-100 text-indigo-800">
+                                <i class="fas fa-tools text-xs"></i>
+                            </span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-indigo-700">
+                                <span class="font-medium">Interfaces:</span> Entenda as interfaces de comunicação (I2C, SPI, UART) que seu sensor utiliza.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <span class="flex items-center justify-center h-6 w-6 rounded-full bg-indigo-100 text-indigo-800">
+                                <i class="fas fa-project-diagram text-xs"></i>
+                            </span>
+                        </div>
+                        <div class="ml-3">
+                            <p class="text-sm text-indigo-700">
+                                <span class="font-medium">Projetos:</span> Combine sensores de imagem com outros componentes como LEDs, motores ou displays para criar sistemas completos.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-sm font-semibold text-gray-400 tracking-wider uppercase">Participantes</h3>
+                    <ul class="mt-4 space-y-4">
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Yan</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Bryan</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">João Cunha Caetano</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">João Santos</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Lucas Pereira</a></li>
+                        <li><a href="#" class="text-base text-gray-300 hover:text-white">Arthur Beccari</a></li>
+                    </ul>
+                </div>
+            </div>
+                <p class="mt-8 text-base text-gray-400 md:mt-0 md:order-1">
+                    &copy; Melhor grupo.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                    
+                    // Scroll to target
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
